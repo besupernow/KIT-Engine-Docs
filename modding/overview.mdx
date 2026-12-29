@@ -1,0 +1,59 @@
+---
+title: "Modding overview"
+sidebarTitle: "Overview"
+description: "How mod support works in KIT, for game developers and for modders."
+icon: "puzzle"
+---
+
+import ModdingStatus from "/snippets/modding-status.mdx";
+
+KIT builds mod support into the engine. Mods run in a sandbox and can only use what the game's developer opens up. If you don't want mods, the whole system is left out of your game.
+
+<ModdingStatus />
+
+## How it fits together
+
+<Steps>
+  <Step title="The developer opens parts of the game">
+    You mark functions, variables, classes and assets with one flag: `bModdingEnabled`. Everything else stays closed.
+  </Step>
+  <Step title="The modder makes a mod">
+    They write it in Luau or Blueprint, and add images, sounds, models and maps.
+  </Step>
+  <Step title="The modder signs it">
+    Packing creates a single `.kitmod` file. Changing anything inside it afterward breaks the signature.
+  </Step>
+  <Step title="The player approves it">
+    The game checks the file and shows who made it and what it wants to do. The player decides.
+  </Step>
+</Steps>
+
+## What mods can do
+
+- Add new classes, such as an enemy or a weapon.
+- Replace a game class with their own version, where you allow it.
+- Run code before, after or instead of a function you've opened up.
+- Add images, sounds, models, maps and menus.
+- Have settings that show up in the game's mod manager automatically.
+
+## What mods can't do
+
+- Read your files or go online.
+- Use anything you haven't opened up.
+- Include `.pak` files, compiled Blueprints, shaders or native code. The game refuses to load them.
+- Use AngelScript or C++. Mods are Luau and Blueprint only.
+
+## Any mod site works
+
+A mod is one file, and the game doesn't care where it came from. Steam Workshop, Nexus Mods, a direct download or a USB stick all work. The game never talks to a mod site itself.
+
+## Where to go next
+
+<Columns cols={2}>
+  <Card title="I make games" icon="gamepad-2" href="/modding/open-your-game">
+    Choose what mods can touch, and use what they add.
+  </Card>
+  <Card title="I make mods" icon="wrench" href="/modding/write-a-mod">
+    Write a mod that adds a new enemy.
+  </Card>
+</Columns>

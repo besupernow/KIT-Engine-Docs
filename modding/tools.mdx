@@ -1,0 +1,74 @@
+---
+title: "Modding tools"
+description: "The command-line tool, VS Code support, the Mod Editor and Mod Dev Mode."
+icon: "wrench"
+---
+
+import ModdingStatus from "/snippets/modding-status.mdx";
+
+There are two ways to make a mod. Both make the same kind of file, so you can start with one and move to the other.
+
+| | Mod Tools | Mod Editor |
+| :- | :- | :- |
+| **Good for** | Scripts, tweaks, art and sound | Maps, menus and bigger mods |
+| **What it is** | A small command-line tool and VS Code | A light version of the KIT editor |
+| **Scripting** | Luau | Blueprint and Luau |
+
+<ModdingStatus />
+
+## Command-line tool
+
+| Command | What it does |
+| :- | :- |
+| `kitmod new` | Creates a mod from a template |
+| `kitmod keygen` | Creates your signing key |
+| `kitmod check` | Checks your scripts and files the same way the game does |
+| `kitmod run` | Starts the game with your mod loaded |
+| `kitmod test` | Runs your mod's tests |
+| `kitmod pack` | Builds and signs a `.kitmod` file |
+| `kitmod verify` | Shows what's in a mod and who signed it |
+| `kitmod api-diff` | Shows what a game update changes for your mod |
+
+## VS Code
+
+The extension knows what the game has opened up. You get:
+
+- Autocomplete, parameter hints and docs
+- Errors while you type
+- A warning when you use something your `mod.json` doesn't ask for
+- Breakpoints in a running game
+
+## Mod Editor
+
+The Mod Editor is a much smaller build of KIT's editor. It keeps the tools for making content and leaves out the ones for building a whole game.
+
+| Included | Left out |
+| :- | :- |
+| Level tools, terrain and foliage | C++ and AngelScript editing |
+| Blueprint, showing only what the game opened up | Material graph and Niagara editors |
+| Widget designer with [style sheets](/features/style-sheets) | Animation Blueprint and Control Rig |
+| Modeling and collision tools | Packaging and platform tools |
+
+Maps use dynamic lighting only in the first version.
+
+## Mod Dev Mode
+
+Mod Dev Mode runs inside the finished game, so you test in the real thing. The game's developer has to allow it.
+
+- **Live reload.** Save a script and it applies right away.
+- **Inspector.** Click an object to see and change its values.
+- **Console.** Run Luau inside your mod.
+- **Event viewer.** Watch events and hooks as they happen.
+- **Profiler.** See how much time and memory each mod uses.
+- **Player preview.** Run with the same limits a player gets.
+
+## What you can put in a mod
+
+| Content | Format |
+| :- | :- |
+| Scripts | `.luau` |
+| Images | PNG or JPEG |
+| Sound | OGG or WAV |
+| Models | GLB |
+| Translations and data | JSON |
+| Maps and menus | Exported from the Mod Editor as plain data |

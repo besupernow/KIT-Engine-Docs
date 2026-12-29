@@ -1,47 +1,117 @@
 ---
 title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+description: "Build KIT Engine from source and open the editor for the first time."
+icon: "rocket"
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+<Info>
+  **KIT isn't public yet.** Public releases start with KIT 27, planned for February 2027. We'll put the repository link on this page then. These steps are for people who already have the source.
+</Info>
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+KIT 27 is built from source. Ready-made downloads for Linux, Windows and Mac are planned for [27.1](/roadmap#kit-27-1).
 
-## Prerequisites
+## Before you start
 
-Before you begin, you must have:
+You need:
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+- A 64-bit computer running Linux, Windows or macOS. KIT is developed on Fedora.
+- Git.
+- A couple hundred GB of free disk space.
+- Time. The first build takes a while.
 
-## Get started
+Read the [Unreal Engine EULA](https://www.unrealengine.com/eula/unrealengine) first. By downloading or using KIT, you agree to it. See [License](/about/license).
 
-<Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+## Build the editor
 
-    ```bash inline
-    npm install your-package
-    ```
-  </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+<Tabs>
+  <Tab title="Linux">
+    <Steps>
+      <Step title="Get the source">
+        ```bash
+        git clone <repository-url> KIT
+        cd KIT
+        ```
+      </Step>
+      <Step title="Download dependencies and generate project files">
+        ```bash
+        ./Setup.sh
+        ./GenerateProjectFiles.sh
+        ```
+      </Step>
+      <Step title="Build">
+        ```bash
+        make UnrealEditor
+        ```
+      </Step>
+      <Step title="Open the editor">
+        ```bash
+        ./Engine/Binaries/Linux/UnrealEditor
+        ```
 
-    ```bash inline
-    your-cli init
-    ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+        The editor runs directly on Wayland. You don't need to set `SDL_VIDEODRIVER=x11`.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Windows">
+    <Steps>
+      <Step title="Get the source">
+        Install Visual Studio with C++ support, then clone the repository:
 
-    ```bash inline
-    your-cli start
-    ```
-  </Step>
-</Steps>
+        ```powershell
+        git clone <repository-url> KIT
+        cd KIT
+        ```
+      </Step>
+      <Step title="Download dependencies and generate project files">
+        ```powershell
+        .\Setup.bat
+        .\GenerateProjectFiles.bat
+        ```
+      </Step>
+      <Step title="Build">
+        Open `UE5.sln`. Set the configuration to **Development Editor** and the platform to **Win64**. Right-click **UE5** and select **Build**.
+      </Step>
+      <Step title="Open the editor">
+        Run `Engine\Binaries\Win64\UnrealEditor.exe`.
+      </Step>
+    </Steps>
 
-<Check>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+    [Epic's guide to building from source](https://dev.epicgames.com/documentation/unreal-engine/building-unreal-engine-from-source) covers the details. KIT builds the same way.
+  </Tab>
+  <Tab title="macOS">
+    <Steps>
+      <Step title="Get the source">
+        Install Xcode, then clone the repository:
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Check>
+        ```bash
+        git clone <repository-url> KIT
+        cd KIT
+        ```
+      </Step>
+      <Step title="Download dependencies and generate project files">
+        ```bash
+        ./Setup.command
+        ./GenerateProjectFiles.command
+        ```
+      </Step>
+      <Step title="Build and run">
+        Open the generated Xcode workspace. Select the editor scheme, then build and run it.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Note>
+  Linux gets the most testing. The Windows and macOS steps are Unreal's usual ones, and we've tested them less on KIT. [Tell us](/about/support) if something is off.
+</Note>
+
+## What to do next
+
+<Columns cols={2}>
+  <Card title="Bring a project over" icon="folder-input" href="/bring-a-project">
+    Open a copy of an existing Unreal project safely.
+  </Card>
+  <Card title="Learn the editor" icon="panels-top-left" href="/editor/overview">
+    See what moved and what's new.
+  </Card>
+</Columns>

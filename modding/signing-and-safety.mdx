@@ -1,0 +1,65 @@
+---
+title: "Signing and safety"
+description: "How KIT checks mods, what players approve and what the sandbox limits."
+icon: "shield-check"
+---
+
+import ModdingStatus from "/snippets/modding-status.mdx";
+
+<ModdingStatus />
+
+## Signatures
+
+Every mod is signed by the person who made it. The signature covers the mod's name, ID, version, permissions and every file. Change any of them and the game refuses the mod.
+
+Renaming the `.kitmod` file itself is fine. The game only trusts the name inside.
+
+| Key | Where it lives |
+| :- | :- |
+| The modder's private key | On the modder's computer. It signs their mods |
+| The modder's public key | Inside each mod. It proves updates come from the same person |
+
+<Warning>
+  Never put a private key in a mod, a game or a repository. Anyone who has it can sign mods as you.
+</Warning>
+
+## What players see
+
+| The mod is | What happens |
+| :- | :- |
+| **New** | The player sees its name, author key and permissions, then decides |
+| **An update from the same author** | It loads. The player is asked again only if it wants new permissions |
+| **The same ID from a different author** | Blocked |
+| **Nearly the same name as an installed mod** | A strong warning |
+| **Changed or damaged after signing** | Blocked. The player can't override this |
+| **Not signed** | Loads only in Mod Dev Mode |
+
+A game can also require the developer to approve every mod. That suits competitive games.
+
+<Info>
+  A valid signature means nobody changed the mod. It doesn't mean the mod is good or that you should trust its author. Anyone can make a key.
+</Info>
+
+## The sandbox
+
+Each mod runs separately from the game and from other mods.
+
+- It can't open files outside its own folder.
+- It can't go online. It can send messages between the server and players who have the same mod.
+- It gets safe references to game objects, never direct access to memory.
+
+These are the starting limits. Each game can change them.
+
+| Limit | Default |
+| :- | :- |
+| One call into a mod | 50 ms |
+| All mods, per frame | 2 ms |
+| Memory for each mod | 64 MB |
+| Actors a mod can spawn | 50 per frame, 2,000 at once |
+| Save data for each mod | 5 MB |
+
+## If a mod breaks the game
+
+If the game crashes while it loads mods, it offers to start without them next time. You can also start it with `-nomods`.
+
+Saves keep a missing mod's data, so it comes back if you reinstall the mod.

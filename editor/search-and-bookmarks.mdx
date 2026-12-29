@@ -1,0 +1,65 @@
+---
+title: "Search and bookmarks"
+description: "Find anything with one shortcut, and keep the files you use most close by."
+icon: "search"
+---
+
+import MockupNote from "/snippets/mockup-note.mdx";
+
+<MockupNote />
+
+## Search everything
+
+Press **Ctrl+K** to open search from anywhere in the editor.
+
+<Frame caption="One search for actions, assets, actors and settings">
+  <img src="/images/level-editor-search.webp" alt="Search window mockup listing actions, assets, actors and settings, with filters across the top" />
+</Frame>
+
+It finds assets, actors, commands, settings, console variables, open tabs and bookmarks.
+
+| Type this | To find | Why it works |
+| :- | :- | :- |
+| `watertower` | `SM_WaterTower` | Names are split into words, and joined words match too |
+| `watre towr` | `SM_WaterTower` | Small typos are forgiven |
+| `wbpmm` | `WBP_MainMenu` | Initials work |
+
+| Press | To |
+| :- | :- |
+| **Up** and **Down** | Move through results |
+| **Enter** | Open or run the result |
+| **Shift+Enter** | Use its second action |
+| **Tab** | Change the filter |
+| **Esc** | Close search |
+
+## Bookmarks
+
+The slim bar on the left holds the files you use most. It appears on every main screen except settings.
+
+- Click a bookmark to open it.
+- Click **Added** to see what you've bookmarked.
+- Renamed and moved files keep working. Deleted files show as missing, so you can remove them.
+
+## Bookmark profiles
+
+A profile is a set of bookmarks for one kind of work, such as level art, gameplay or UI.
+
+<Frame caption="Switch profiles, or choose when one appears by itself">
+  <img src="/images/level-editor-profiles.webp" alt="Bookmark profile menu mockup with Level art, Gameplay and UI profiles, and rules for showing a profile automatically" />
+</Frame>
+
+<Steps>
+  <Step title="Open the profile menu">
+    Click the profile name at the top of the bookmarks bar.
+  </Step>
+  <Step title="Pick or create a profile">
+    Select a profile, or click **New profile**.
+  </Step>
+  <Step title="Choose when it appears">
+    Under **Show automatically**, tie the profile to the file you have open or to every file of that type. A rule for one file beats a rule for its type.
+  </Step>
+</Steps>
+
+<Info>
+  Bookmarks and profiles are saved for you only. They never go into your project's shared files, so they won't show up in version control.
+</Info>

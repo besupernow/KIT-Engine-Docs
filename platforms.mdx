@@ -1,0 +1,44 @@
+---
+title: "Platforms and Wayland"
+description: "Where the KIT editor runs, how it's tested and what changed for Linux."
+icon: "monitor"
+---
+
+## Editor platforms
+
+| Platform | How much testing it gets |
+| :- | :- |
+| **Linux** | The most. KIT is developed here, on Wayland. |
+| **Windows** | Less. It should work, and we want to know when it doesn't. |
+| **macOS** | Less. It should work, and we want to know when it doesn't. |
+
+Other platforms that Unreal Engine 5 supports should work in theory. They may behave strangely. [Report it](/about/support) and we'll help stomp it out.
+
+## Wayland
+
+Unreal's Linux editor was built around X11, where an app can place its windows anywhere and always knows where the cursor is. Wayland doesn't allow either. In the standard editor, that causes problems with menus, clicks and more than one monitor.
+
+KIT fixes this in the engine. The editor runs directly on Wayland and is confirmed working on:
+
+- GNOME
+- KDE Plasma
+
+You don't need to force X11. If your launch script has this line from another Unreal version, remove it:
+
+```bash
+export SDL_VIDEODRIVER=x11
+```
+
+<Note>
+  Other Wayland desktops might work, but we haven't confirmed them. Include your desktop and its version when you report a problem.
+</Note>
+
+## Graphics
+
+Our minimum target GPU is an NVIDIA GTX 1060 at 720p, in a simple scene with a standard toon style. This is a goal we test shading work against, not a promise about your game.
+
+We develop on NVIDIA GPUs. AMD GPUs on Linux haven't been tested much.
+
+## Dedicated servers
+
+You currently need a source build to build a dedicated server. KIT 27.1 plans to support server builds from the ready-made download on Linux, Windows and Mac.

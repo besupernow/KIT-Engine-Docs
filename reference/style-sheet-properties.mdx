@@ -1,0 +1,90 @@
+---
+title: "Style sheet properties"
+sidebarTitle: "Properties"
+description: "Every style sheet property, by widget."
+icon: "list"
+---
+
+For how to write each kind of value, see [Values](/reference/style-sheet-syntax#values).
+
+## Every widget
+
+| Property | Value | Notes |
+| :- | :- | :- |
+| `opacity` | Number | 0 to 1 |
+| `visibility` | Keyword | `visible`, `collapsed`, `hidden`, `hit-test-invisible`, `self-hit-test-invisible` |
+| `translate`, `scale`, `shear`, `pivot` | Vector | |
+| `rotate` | Number | Degrees |
+| `clipping` | Keyword | `inherit`, `clip-to-bounds`, `clip-to-bounds-without-intersecting`, `clip-to-bounds-always`, `on-demand` |
+| `cursor` | Keyword | `default`, `hand`, `text-edit-beam`, `grab-hand` and others |
+| `tooltip` | Keyword | The tooltip text |
+| `margin` | Margin | Set on the parent slot |
+| `h-align` | Keyword | `left`, `center`, `right`, `fill`. Set on the parent slot |
+| `v-align` | Keyword | `top`, `center`, `bottom`, `fill`. Set on the parent slot |
+| `include` | Style classes | See [Include](/reference/style-sheet-syntax#include) |
+
+[Transition properties](/reference/style-sheet-syntax#transitions) also work on every widget.
+
+## Backgrounds and borders
+
+Widgets marked **box** in the next section support these.
+
+| Property | Value | Notes |
+| :- | :- | :- |
+| `border-radius` | Number | One value, or four: top left, top right, bottom right, bottom left |
+| `border-color` | Color | |
+| `border-width` | Number | |
+
+`Image`, `Border` and `Button` also support these:
+
+| Property | Value | Notes |
+| :- | :- | :- |
+| `background-draw-as` | Keyword | `no-draw-type`, `box`, `border`, `image`, `rounded-box` |
+| `background-slice` | Margin | 0 to 1, for nine-slice images |
+| `background-tiling` | Keyword | `no-tile`, `horizontal`, `vertical`, `both` |
+
+## Text and images
+
+| Widget | Properties |
+| :- | :- |
+| `TextBlock` | `color`, `font`, `font-size`, `font-family`, `font-weight`, `letter-spacing`, `line-height`, `outline-width`, `outline-color`, `shadow-color`, `shadow-offset`, `text-align`, `text-transform`, `text-overflow`, `text-wrap`, `wrap-width`, `min-width`, `padding` |
+| `Image` (box) | `color`, `brush`, `image`, `image-size`, `background-color` |
+
+| Keyword property | Values |
+| :- | :- |
+| `text-align` | `left`, `center`, `right` |
+| `text-transform` | `none`, `to-lower`, `to-upper` |
+| `text-overflow` | `clip`, `ellipsis`, `multiline-ellipsis` |
+| `text-wrap` | `true`, `false` |
+
+## Controls
+
+| Widget | Properties |
+| :- | :- |
+| `Button` (box) * | `background-color`, `background`, `background-image`, `color`, `content-color`, `tint`, `padding` |
+| `CheckBox` (box) * | `background-color`, `background`, `check-color`, `check-image`, `color`, `padding` |
+| `EditableTextBox` (box) * | `background-color`, `background`, `color`, `font`, `font-size`, `padding`, `text-align` |
+| `MultiLineEditableTextBox` (box) * | `background-color`, `background`, `color`, `font`, `font-size`, `padding` |
+| `EditableText` | `color`, `font`, `font-size`, `selection-color`, `caret-color` |
+| `ComboBoxString` (box) * | `background-color`, `background`, `color`, `font`, `font-size`, `padding`, `arrow-color`, `menu-background-color`, `menu-background`, `item-color`, `item-selected-color`, `item-hover-color`, `item-active-color`, `max-height`, and the scroll bar properties |
+| `SpinBox` (box) | `background-color`, `background`, `fill-color`, `color`, `font`, `font-size`, `padding`, `min-width` |
+| `Slider` | `bar-color`, `handle-color` |
+| `ProgressBar` | `fill-color`, `fill`, `background-color`, `background`, `border-radius` |
+
+\* These widgets have built-in looks for each state. A rule such as `Button:hover` sets the matching look directly, so it costs nothing per frame. A rule with no state sets every look at once.
+
+## Layout and other widgets
+
+| Widget | Properties |
+| :- | :- |
+| `UserWidget` | `color`, `foreground-color`, `padding` |
+| `Border` (box) | `background-color`, `background`, `background-image`, `color`, `padding`, `content-h-align`, `content-v-align` |
+| `SizeBox` | `width`, `height`, `min-width`, `min-height`, `max-width`, `max-height` |
+| `Spacer` | `size` |
+| `ExpandableArea` (box) | `background-color`, `background`, `header-padding`, `padding`, `arrow-color` |
+| `ScrollBox` | `scrollbar-color`, `scrollbar-hover-color`, `scrollbar-drag-color`, `scrollbar-track-color`, `scrollbar-width`, `scrollbar-padding` |
+| `ScrollBar` | The same as `ScrollBox`, without `scrollbar-padding` |
+| `Throbber` | `color`, `image` |
+| `CircularThrobber` | `color`, `image`, `size` |
+
+Need something that isn't here? [Set any property by its path](/reference/style-sheet-syntax#set-any-property), or [register your own](/reference/style-sheet-api#add-properties-for-your-own-widgets).
