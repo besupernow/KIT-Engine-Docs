@@ -1,0 +1,86 @@
+---
+title: "Roadmap"
+description: "What's planned for KIT 27, its updates and KIT 28."
+icon: "map"
+---
+
+KIT versions follow the year. A big release comes each February, with smaller updates through the year.
+
+| Release | Target | What it's for |
+| :- | :- | :- |
+| **KIT 27** | February 2027 | Everything built so far, in one release |
+| **27.1** | Spring 2027 | Bug fixes, ready-made downloads, launcher updates and server builds |
+| **27.2** | Mid-2027 | Faster lighting, better play in editor and better peer-to-peer |
+| **27.3** | Early fall 2027 | Bug fixes only |
+| **27.4** | Late fall 2027 | Stability and everyday usability |
+| **KIT 28** | February 2028 | KIT's own versioning and built-in gameplay tools |
+
+<Note>
+  Dates are targets. If something isn't ready, it moves to the next release instead of shipping broken. Urgent fixes come out in between as small updates, like 27.1.1.
+</Note>
+
+## KIT 27
+
+The first public release. You build it from source.
+
+- The [modern editor](/editor/overview) and the new [launcher](/editor/launcher)
+- A [native Wayland editor](/platforms) on Linux
+- [AngelScript with async](/features/angelscript)
+- [Shading styles](/features/shading-styles) and Unity shader import
+- [UMG style sheets](/features/style-sheets)
+- [Mover and controller-friendly menus](/features/movement-and-controller-ui)
+- [Sandboxed mods](/modding/overview), with a mod manager and Mod Editor
+- The move to Unreal Engine 5.9
+
+## KIT 27.1
+
+No more building the engine yourself.
+
+- **Ready-made downloads** for Linux, Windows and Mac.
+- **Install and update from the launcher.** Downloads can pause and resume. Your working version stays until the new one is ready.
+- **Go back** to the previous version if you need to.
+- **Dedicated server builds** without the engine source, on Linux, Windows and Mac. If your computer is missing a tool, KIT stops and opens a setup guide.
+- **Add plugin.** Pick a plugin that comes with its source, and the launcher rebuilds it for KIT.
+
+## KIT 27.2
+
+The big midyear update.
+
+- **New dynamic lighting,** built from Lumen. It aims to look better than Lumen Lite and run faster than full Lumen. It works with every shading style, with no extra setup.
+- **Better play in editor.** It starts and stops faster, has clearer errors and makes multiplayer easier to test.
+- **Better peer-to-peer.** One simple way to host, find, join and leave a game, with any online service or none at all. Existing projects keep working.
+
+## KIT 27.3
+
+No new features. We clean up after 27.2, starting with crashes, lost work and anything that stops a project from opening or packaging.
+
+## KIT 27.4
+
+The last KIT 27 release. Stay on this one if you don't want to move to 28 right away.
+
+- More stability and faster everyday work
+- Fixes for the small annoyances people report most
+- Better error messages, defaults and docs
+- A heads-up in the editor about anything that changes in KIT 28
+
+## KIT 28
+
+The plan is still open, but this is the direction.
+
+- **KIT's own version number** everywhere, including for plugins
+- **A mission and quest creator**
+- **A dialogue system**
+- **A customizable interaction system**
+- **A better editor UI,** building on what 27 started
+
+The gameplay tools are optional, like AngelScript. If you don't use them, they stay out of your game.
+
+### Plugins in KIT 28
+
+By 28, some Unreal plugins will stop working in KIT. We'd rather they fail right away, with a clear reason, than break your project months later.
+
+1. The launcher copies the plugin, marks it for KIT 28 and rebuilds it.
+2. If it builds, you can use it. It's labeled "builds, not tested" until someone confirms it works.
+3. If it doesn't, the launcher shows what broke. The plugin stays off until it's fixed.
+
+We'll publish a porting guide for plugin developers, and help get popular plugins working.

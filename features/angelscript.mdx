@@ -1,0 +1,52 @@
+---
+title: "AngelScript"
+description: "Script your game in fast, readable text with AngelScript, or don't. It's completely optional."
+icon: "code"
+---
+
+KIT is built on [UnrealEngine-Angelscript](https://angelscript.hazelight.se/), the Unreal fork made by Hazelight, the studio behind *It Takes Two* and *Split Fiction*.
+
+**You don't have to use it.** The engine works the same either way. If C++ and Blueprint suit you, stick with them.
+
+## Write a script
+
+Save this as `HelloCat.as` in your project's `Script` folder:
+
+```angelscript
+class AHelloCat : AActor
+{
+    UPROPERTY()
+    FString CatName = "Biscuit";
+
+    UFUNCTION(BlueprintOverride)
+    void BeginPlay()
+    {
+        Print(CatName + " says hello");
+    }
+}
+```
+
+Place **HelloCat** in a level and press play. Change the script and save it, and the change loads without restarting the editor.
+
+The [Hazelight docs](https://angelscript.hazelight.se/) teach the language. Everything there applies to KIT too.
+
+## What KIT adds
+
+- **Async support.** Write code that waits for something without wiring up delegates everywhere.
+- **A Rider plugin that works really well.** Hazelight's VS Code extension still works too.
+
+<Note>
+  We'll add an async guide with examples before KIT 27 is released.
+</Note>
+
+## Why AngelScript?
+
+Blueprint is a huge part of what makes Unreal great. It can also turn into spaghetti. C++ is powerful, but you juggle two files and a pile of chores before you get to the part you care about.
+
+AngelScript sits between them. You get the structure of C++, the readability of Blueprint, and plain text that works well with version control.
+
+We also looked at Lua, JavaScript, Python and C#. AngelScript stood out because it's quick, easy to read, and already had a stable Unreal fork with shipped games behind it.
+
+## Use it with mods
+
+Your AngelScript classes can open themselves up to mods, and use what mods add. See [Open your game to mods](/modding/open-your-game).

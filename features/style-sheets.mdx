@@ -1,0 +1,113 @@
+---
+title: "UMG style sheets"
+description: "Style your whole game UI from one place, with rules that work a lot like CSS."
+icon: "paintbrush"
+---
+
+Define colors, type, spacing and widget styles once, then use them across your whole UI. Change the style sheet and your UI follows. You don't have to open forty widgets to fix one shade of blue.
+
+Style sheets work in the game, in Play In Editor and in the widget designer. They also work on widgets you didn't make.
+
+<Info>
+  **Testing.** Style sheets are finished and lightly tested.
+</Info>
+
+## Make your first style sheet
+
+<Steps>
+  <Step title="Write a sheet">
+    Create a **Widget Style Sheet** asset and paste this into its **Text** tab:
+
+    ```css
+    :root {
+        --accent: #3D7BFF;
+        --accent-hover: lighten(var(--accent), 0.15);
+    }
+
+    Button.primary {
+        background-color: var(--accent);
+        padding: 8 24;
+        transition: 0.16;
+    }
+    Button.primary:hover {
+        background-color: var(--accent-hover);
+        scale: 1.04 1.04;
+    }
+    ```
+  </Step>
+  <Step title="Add it to your project">
+    Open **Project Settings**, then **Engine**, then **UMG Style Sheets**. Add your sheet to **Global Style Sheets**.
+  </Step>
+  <Step title="Tag a button">
+    Select a button in the widget designer. Add `primary` to its **Style Classes**.
+  </Step>
+  <Step title="Play">
+    The button is blue, and grows a little when you hover over it.
+  </Step>
+</Steps>
+
+Now change `--accent` to another color. The button, its hover color and anything else that uses `--accent` all change together.
+
+## How styles are chosen
+
+A sheet holds **rules**. Each rule has a **selector**, which says what it applies to, and a list of **properties**.
+
+When more than one rule sets the same property, the source furthest down this list wins:
+
+1. Global sheets
+2. The active theme
+3. Sheets attached to a widget and its children
+4. Layers
+5. Inline styles on the widget itself
+
+Inside one level, the more specific selector wins. If they tie, the later rule wins. A value marked `!important` beats any value that isn't.
+
+When no rule sets a property anymore, the widget goes back to its original value.
+
+## Reuse a look
+
+Write a rule for a style class, then pull it in with `include`:
+
+```css
+.card       { background-color: #18181C; border-radius: 10; padding: 16; }
+.card:hover { background-color: #202026; }
+
+Button.shop-item { include: card; transition: 0.12; }
+```
+
+## Switch themes while the game runs
+
+A **theme** is a set of sheets and variable values, such as light and dark. A **layer** goes on top of any theme, such as high contrast or larger text.
+
+```cpp
+UWidgetStyleSubsystem* Styles = UWidgetStyleSubsystem::Get();
+Styles->SetActiveThemeByName("Dark");
+Styles->SetLayerEnabled("HighContrast", true);
+```
+
+Both are also available in Blueprint.
+
+## Common problems
+
+| Problem | Likely cause | Fix |
+| :- | :- | :- |
+| A rule does nothing | The selector says `UButton` or `WBP_Menu_C` | Write `Button` or `WBP_Menu` |
+| The whole sheet fails | It has a `//` comment | Use `/* */` |
+| A formula is rejected | It's written as `var(--a) * 2` | Write `calc(var(--a) * 2)` |
+| Hover snaps back instantly | `transition` is only on the `:hover` rule | Put it on the base rule |
+| A value set from code disappears | The widget was restyled | Use `SetInlineStyleProperty` |
+| Padding is the wrong way round | `4 8` means vertical, then horizontal | Swap the numbers |
+
+## Look things up
+
+<Columns cols={3}>
+  <Card title="Syntax" icon="braces" href="/reference/style-sheet-syntax">
+    Selectors, values, formulas and transitions.
+  </Card>
+  <Card title="Properties" icon="list" href="/reference/style-sheet-properties">
+    What you can set on each widget.
+  </Card>
+  <Card title="C++ and Blueprint" icon="code" href="/reference/style-sheet-api">
+    Control styles from code.
+  </Card>
+</Columns>

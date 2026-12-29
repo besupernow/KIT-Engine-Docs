@@ -1,0 +1,69 @@
+---
+title: "Launcher"
+description: "Open projects, start new ones and find learning material from KIT's launcher."
+icon: "app-window"
+---
+
+import MockupNote from "/snippets/mockup-note.mdx";
+
+The launcher is a small window that opens when you start KIT without a project. It has four tabs: **Home**, **Projects**, **New project** and **Learn**.
+
+Home opens the first time you run KIT. After that, the launcher reopens on the tab you used last.
+
+<Info>
+  **In progress.** The new launcher is planned for KIT 27.
+</Info>
+
+<MockupNote />
+
+## Home
+
+Home has a short introduction to KIT, the latest changes, your recent projects, projects from the community and news.
+
+## Projects
+
+<Frame caption="The selected project fills the window">
+  <img src="/images/launcher-projects.webp" alt="Launcher mockup on the Projects tab, with a large project preview, recently opened files and a list of projects" />
+</Frame>
+
+- **Your last viewport is the main picture.** The window tint follows the project you select.
+- **Pick up where you left off.** Click a recent file to open the project with that file in front.
+- **See problems before you open.** The launcher points out uncommitted Git files, newer autosaves, projects from older versions and missing folders.
+
+KIT offers to copy a project before it opens it for the first time. Say yes. See [Bring a project over](/bring-a-project).
+
+## New project
+
+<Frame caption="Every option on one screen">
+  <img src="/images/launcher-new-project.webp" alt="Launcher mockup on the New project tab, with templates on the left and project options on the right" />
+</Frame>
+
+<Steps>
+  <Step title="Pick a template">
+    Choose a starting point, or **Blank**.
+  </Step>
+  <Step title="Name it">
+    Use letters, numbers and underscores.
+  </Step>
+  <Step title="Choose your options">
+    Start with Blueprint or C++. AngelScript is ready in every project, whichever you pick.
+  </Step>
+  <Step title="Keep Start a Git repository on">
+    It's an easy way to back up and share your work.
+  </Step>
+  <Step title="Click Create project" />
+</Steps>
+
+## Learn
+
+<Frame caption="Docs, topics and sample projects">
+  <img src="/images/launcher-learn.webp" alt="Launcher mockup on the Learn tab, with a guided project, sample projects and links to documentation" />
+</Frame>
+
+Learn links to guides and sample projects. Nothing gets created until you pick a folder.
+
+## Planned for 27.1
+
+- Install and update KIT from the launcher.
+- Go back to the previous version.
+- Rebuild a plugin for KIT with **Add plugin**.

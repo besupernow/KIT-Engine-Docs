@@ -1,0 +1,51 @@
+---
+title: "Bring a project over"
+description: "Open an existing Unreal project in KIT, rebuild its plugins and keep it backed up."
+icon: "folder-input"
+---
+
+<Warning>
+  **Always open a copy.** Once you save a project in KIT, it may not open in Epic's version again.
+</Warning>
+
+## What to expect
+
+| Your project was made in | What to expect |
+| :- | :- |
+| **UE 5.8** | It should come over with little or no work. |
+| **UE 5.9** | It works once KIT is on 5.9, which is what KIT 27 will use. A 5.9 project won't open in a 5.8 build. |
+| **Older versions** | It could work, but we can't promise it. Expect the same cleanup as any engine upgrade, and more of it the further back you go. |
+
+## Open the project
+
+<Steps>
+  <Step title="Copy the project">
+    Copy the whole project folder. Leave the original alone.
+  </Step>
+  <Step title="Rebuild C++ plugins">
+    Put each plugin's source in the copy's `Plugins` folder, then build the project. See [Plugins](#plugins).
+  </Step>
+  <Step title="Open the copy">
+    Open the copied `.uproject` file in KIT.
+  </Step>
+  <Step title="Test before you commit to it">
+    Open your main levels, play in the editor and package a build. Do this before you do new work in the copy.
+  </Step>
+</Steps>
+
+## Plugins
+
+You have to rebuild C++ plugins for KIT. That includes plugins from Fab, because their prebuilt files are made for Epic's version.
+
+You need the plugin's source code. If a plugin only comes prebuilt, it won't load.
+
+KIT 27.1 plans to add an **Add plugin** button to the launcher. You pick a plugin that comes with its source, and the launcher rebuilds it for KIT.
+
+## Back up your work
+
+KIT is a heavily modified engine under active development. It can crash, and it can break things.
+
+- **Back up before you open a project in KIT for the first time.**
+- **Back up at least once a day after that,** and before every KIT update.
+- **Use version control.** Git handles backups and teamwork at the same time. Use [Git LFS](https://git-lfs.com/) for assets, because Unreal files get big.
+- **Push to somewhere else.** A commit that only lives on your computer goes down with your computer.

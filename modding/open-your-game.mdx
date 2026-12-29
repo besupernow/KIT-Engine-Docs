@@ -1,0 +1,103 @@
+---
+title: "Open your game to mods"
+description: "Choose what mods can use with bModdingEnabled, and use mod content from your own code."
+icon: "lock-open"
+---
+
+import ModdingStatus from "/snippets/modding-status.mdx";
+
+Nothing in your game is open to mods until you say so. You open things up with one flag, `bModdingEnabled`.
+
+<ModdingStatus />
+
+## Turn on the flag
+
+<CodeGroup>
+
+```cpp C++
+UCLASS()
+class AGoblin : public ACharacter
+{
+    GENERATED_BODY()
+
+public:
+    // Mods see AGoblin with only these two members.
+    UPROPERTY(BlueprintReadWrite, bModdingEnabled)
+    float Health = 100.f;
+
+    UFUNCTION(BlueprintNativeEvent, bModdingEnabled)
+    float OnDamaged(float Amount, AActor* Source);
+
+    // Not flagged, so mods can't see it.
+    UPROPERTY(BlueprintReadWrite)
+    bool bSecretDevFlag = false;
+};
+```
+
+```angelscript AngelScript
+class AWeaponShop : AActor
+{
+    // Mods can override this.
+    UFUNCTION(BlueprintEvent, bModdingEnabled)
+    int GetPrice(TSubclassOf<AWeapon> Weapon)
+    {
+        return 100;
+    }
+}
+```
+
+</CodeGroup>
+
+In Blueprint, turn on **Modding Enabled** in the Details panel of a class, variable, function, event or interface. Assets have the same setting.
+
+## What gets opened
+
+| You flag | Mods can use |
+| :- | :- |
+| One function, event or variable | The class, with only that member |
+| A whole class | Everything declared in that class |
+| A class, but set one member to `false` | Everything except that member |
+| A class with a parent | Only the class itself. The parent stays closed |
+
+If a function needs other types to work, such as an enum or a struct, KIT opens those too. It never opens extra functions this way.
+
+`BlueprintReadOnly` variables are read-only for mods.
+
+<Note>
+  Start small. It's easy to open more later. Closing something breaks the mods that use it.
+</Note>
+
+## What stays closed no matter what
+
+Some functions would break the sandbox. Packaging fails if you flag one of them. They include console commands, opening links or programs, raw file access and web requests.
+
+## Make sure mods can change a function
+
+If C++ calls a plain C++ function, the engine doesn't notice, so a mod's change wouldn't run. Use one of these for functions you want mods to change:
+
+- `BlueprintNativeEvent` or `BlueprintImplementableEvent`
+- `bModHookable` on a C++ `UFUNCTION`
+
+## Use what mods add
+
+Your own code can find mod content in C++, AngelScript or Blueprint. This shop puts every modded weapon on its shelf:
+
+```angelscript
+UFUNCTION(BlueprintOverride)
+void BeginPlay()
+{
+    TArray<TSubclassOf<AWeapon>> ModWeapons;
+    UModSubsystem::Get().GetModClasses(AWeapon, ModWeapons);
+
+    for (auto Weapon : ModWeapons)
+        AddToShelf(Weapon, GetPrice(Weapon));
+}
+```
+
+If modding is turned off, the list is empty. You don't need a special case for it.
+
+## Multiplayer
+
+The server decides which mods players need. When someone joins, the game compares mods before the map loads and names anything that doesn't match.
+
+You can require unmodified games, but that isn't anti-cheat. A modified game can lie about its mods.

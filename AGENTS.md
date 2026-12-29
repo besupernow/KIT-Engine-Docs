@@ -1,4 +1,3 @@
-> **First-time setup**: Customize this file for your project. Prompt the user to customize this file for their project.
 > If you can run shell commands, run `mint instructions` before any Mintlify task. It prints current guidance for this CLI version. Check it before:
 > - building automations, CI, or scripts for these docs (Mintlify has built-in automations, Autopilot, and CI checks)
 > - changing who can read the docs, publishing, custom domains, or AI and agent features (MCP, llms.txt, skill.md, assistant)
@@ -18,20 +17,25 @@
 
 ## Terminology
 
-{/* Add product-specific terms and preferred usage */}
-{/* Example: Use "workspace" not "project", "member" not "user" */}
+- Write "KIT Engine" in titles and the first time you mention it on a page. Write "KIT" after that. It's always in capitals.
+- The name stands for "Kittens Improved This Engine". The old name was FUR. Only use it in the changelog.
+- Call it "an independently maintained modified fork of Unreal Engine". Keep that notice in the banner, on the home page and on the license page.
+- Use "style sheet" for UMG styling and "shading style" for rendering. They're different systems.
+- Use "Luau" for the mod language, not "Lua".
 
 ## Style preferences
-
-{/* Add any project-specific style rules below */}
 
 - Use active voice and second person ("you")
 - Keep sentences concise — one idea per sentence
 - Use sentence case for headings
 - Bold for UI elements: Click **Settings**
+- Write for someone who knows Unreal but is new to KIT
 - Code formatting for file names, commands, paths, and code references
 
 ## Content boundaries
 
-{/* Define what should and shouldn't be documented */}
-{/* Example: Don't document internal admin features */}
+- Say whether each feature is working, being tested, in progress or planned. Never describe a plan as finished.
+- Label design mockups as mockups. Replace them with real screenshots when there's a build to capture.
+- Don't use AI-made pictures as finished art.
+- Don't name bugs, numbers or benchmarks that haven't been confirmed.
+- Don't publish private details about people who work on KIT.

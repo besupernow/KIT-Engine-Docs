@@ -1,0 +1,82 @@
+---
+title: "Tour the editor"
+description: "What each main screen looks like in KIT, and what changed from Unreal's editor."
+icon: "panels-top-left"
+---
+
+import MockupNote from "/snippets/mockup-note.mdx";
+
+KIT keeps the power of Unreal's editor and makes it easier to use. We didn't remove anything. Every command, shortcut and panel is still there.
+
+<MockupNote />
+
+## Level editor
+
+<Frame caption="The level editor, with a level open and an actor selected">
+  <img src="/images/level-editor.webp" alt="Level editor mockup with menus and file tabs on top, a bookmarks bar on the left, the viewport in the middle and the Outliner and Details panels on the right" />
+</Frame>
+
+- **Panels are islands.** Each panel is its own rounded block, with tight spacing between them.
+- **Menus and open files share the top bar.** The toolbar sits in its own row below, so neither gets crowded.
+- **Tools float over the viewport.** View options sit at the top. Move, rotate and snap tools sit at the bottom.
+- **Each kind of file has its own faint background tint.** You can tell where you are at a glance.
+
+### Switch editor modes
+
+Editor modes are in a menu at the start of the toolbar. Click **Select** to switch to **Landscape**, **Foliage**, **Mesh Paint**, **Modeling**, **Fracture** or **Animation**.
+
+<Frame caption="The mode menu shows what each mode does and its shortcut">
+  <img src="/images/level-editor-modes.webp" alt="Level editor mockup with the mode menu open, listing Select, Landscape, Foliage, Mesh Paint, Modeling, Fracture and Animation" />
+</Frame>
+
+### Play
+
+Click the green play icon to play in the editor. It turns into a red stop icon, and the window picks up a faint red tint. That tint is there to remind you that changes you make while playing are temporary.
+
+<Frame caption="While you play, the icon and the background both change">
+  <img src="/images/level-editor-play.webp" alt="Level editor mockup during play, with a red stop icon, a red window tint and a message that says changes are temporary" />
+</Frame>
+
+## Blueprint graphs
+
+<Frame caption="A Blueprint graph for a door">
+  <img src="/images/blueprint-graph.webp" alt="Blueprint graph mockup with right-angle wires, a commented group of nodes, a minimap and a floating toolbar" />
+</Frame>
+
+- Wires run at right angles, so they're easier to follow.
+- Node colors are quiet. The icon and header tell you what a node is.
+- Timelines show their curve on the node.
+- A minimap sits in the corner of large graphs.
+- **Add node**, **Comment**, **Reroute**, **Align** and **Breakpoint** float at the bottom of the graph.
+
+## Widget designer
+
+<Frame caption="A main menu in the widget designer">
+  <img src="/images/widget-designer.webp" alt="Widget designer mockup with a palette, a widget hierarchy, a game menu on the canvas, the Details panel and an animation timeline" />
+</Frame>
+
+Preview your UI at desktop, laptop and handheld sizes, and in different languages, from the bar above the canvas. [UMG style sheets](/features/style-sheets) apply here too, so you see the final look as you build.
+
+## Project Settings
+
+<Frame caption="Rendering settings, with changed settings listed on the right">
+  <img src="/images/project-settings.webp" alt="Project Settings mockup with a section list, rendering settings, a preview and a list of changes" />
+</Frame>
+
+- Each setting has a short explanation.
+- Settings that affect performance show how much.
+- The **Changes** panel lists what you've changed, so you can undo one change or all of them.
+
+## Edit data assets in place
+
+A data asset opens in a small floating window inside the window you're already in. You can edit it without leaving your level or graph.
+
+## Change the colors
+
+The colors in these pictures are the defaults. You can change them in **Editor Preferences**.
+
+State changes are animated so you can see what changed. You can speed the animations up or turn them off.
+
+## For plugin developers
+
+The redesign lives in Slate, Unreal's UI framework. Most plugin windows pick up the new look without changes.

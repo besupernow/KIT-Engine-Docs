@@ -2,72 +2,140 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "version": 2,
-  "name": "Mintlify Starter Kit",
+  "name": "KIT Engine",
+  "description": "Docs for KIT Engine, an independently maintained modified fork of Unreal Engine 5.",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#6D4FE0",
+    "light": "#A995FF",
+    "dark": "#6D4FE0"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
+  "background": {
+    "color": {
+      "dark": "#121116"
     }
   },
+  "fonts": {
+    "family": "Geist"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "appearance": {
+    "default": "dark"
+  },
+  "favicon": "/favicon.svg",
   "logo": {
     "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "dark": "/logo/dark.svg",
+    "href": "/"
+  },
+  "banner": {
+    "content": "**KIT Engine is an independently maintained modified fork of Unreal Engine.** KIT 27 is still in development.",
+    "dismissible": false
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "should-you-use-kit",
+              "quickstart",
+              "bring-a-project",
+              "platforms"
+            ]
+          },
+          {
+            "group": "Editor",
+            "pages": [
+              "editor/overview",
+              "editor/search-and-bookmarks",
+              "editor/launcher"
+            ]
+          },
+          {
+            "group": "Build your game",
+            "pages": [
+              "features/angelscript",
+              "features/shading-styles",
+              "features/style-sheets",
+              "features/movement-and-controller-ui"
+            ]
+          },
+          {
+            "group": "About KIT",
+            "pages": [
+              "about/why-kit",
+              "about/support",
+              "about/license"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Modding",
+        "groups": [
+          {
+            "group": "Modding",
+            "pages": [
+              "modding/overview",
+              "modding/open-your-game",
+              "modding/write-a-mod",
+              "modding/tools",
+              "modding/signing-and-safety"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Style sheet reference",
+        "groups": [
+          {
+            "group": "UMG style sheets",
+            "pages": [
+              "reference/style-sheet-syntax",
+              "reference/style-sheet-properties",
+              "reference/style-sheet-api"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Releases",
+        "groups": [
+          {
+            "group": "Releases",
+            "pages": [
+              "changelog",
+              "roadmap"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "navbar": {
     "links": [
       {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "label": "Report a docs problem",
+        "href": "https://github.com/besupernow/KIT-Engine-Docs/issues"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Get started",
+      "href": "/quickstart"
     }
   },
   "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
+    "options": ["copy", "view", "claude", "chatgpt"]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/besupernow/KIT-Engine-Docs"
     }
   }
 }

@@ -1,0 +1,144 @@
+---
+title: "Style sheets in C++ and Blueprint"
+sidebarTitle: "C++ and Blueprint"
+description: "Change classes, themes, layers and variables from code, and check style sheet text before you use it."
+icon: "code"
+---
+
+If this page and the engine source disagree, the source wins.
+
+## Style a widget
+
+These are on `UWidget`, and all of them work in Blueprint. The widget restyles itself after each change.
+
+| Function | What it does |
+| :- | :- |
+| `AddStyleClass(Name)`, `RemoveStyleClass(Name)` | Adds or removes a style class |
+| `ToggleStyleClass(Name)` | Switches a class on or off |
+| `SetStyleClassEnabled(Name, bEnabled)` | Sets a class on or off |
+| `HasStyleClass(Name)` | Checks for a class |
+| `SetInlineStyleProperty(Property, Value, bImportant)` | Sets one property on this widget |
+| `RemoveInlineStyleProperty(Property)` | Removes it |
+| `SetInlineStyleVariable(Name, Value)` | Sets a variable for this widget and everything inside it |
+
+<Warning>
+  If you set a styled property directly, such as with `SetColorAndOpacity`, the next restyle overwrites it. Use `SetInlineStyleProperty` to make a value stick.
+</Warning>
+
+`UUserWidget` also has `AddStyleSheet` and `RemoveStyleSheet`, for sheets that apply only to that widget and its children.
+
+## Control styles while the game runs
+
+Get the subsystem with `UWidgetStyleSubsystem::Get()`.
+
+| To | Use |
+| :- | :- |
+| Change the theme | `SetActiveTheme`, `SetActiveThemeByName` |
+| List themes | `GetAvailableThemes`, `GetActiveTheme` |
+| React to a theme change | The `OnThemeChanged` event |
+| Turn a layer on or off | `SetLayerEnabled`, `IsLayerEnabled` |
+| Add or remove a global sheet | `RegisterStyleSheet`, `UnregisterStyleSheet` |
+| Style any widget and its children | `AttachStyleSheet`, `DetachStyleSheet` |
+| Override a variable everywhere | `SetVariableOverride`, `ClearVariableOverride` |
+| Read a variable | `ResolveVariable` |
+| See why a widget looks the way it does | `GetComputedStyle` |
+| Skip running transitions | `FinishStyleBlends` |
+
+This lets a player pick their own accent color:
+
+```cpp
+UWidgetStyleSubsystem::Get()->SetVariableOverride(
+    "accent",
+    FWidgetStyleValue::MakeColor(PlayerColor));
+```
+
+## Check text before you import it
+
+`CheckText` finds problems without changing the sheet. Use it before you import text from a file or a tool.
+
+```cpp
+const FWidgetStyleTextCheck Check = Sheet->CheckText(NewText);
+if (!Check.CanApply())
+{
+    for (const FWidgetStyleTextIssue& Issue : Check.Issues)
+    {
+        UE_LOG(LogTemp, Warning, TEXT("Line %d: %s"), Issue.Line, *Issue.Message);
+    }
+    return;
+}
+
+FString Errors;
+Sheet->ImportFromText(NewText, Errors);
+```
+
+| Field | What it tells you |
+| :- | :- |
+| `Issues` | Each problem, its line and whether it's an error |
+| `NumErrors`, `NumWarnings` | How many there are |
+| `CanApply()` | There are no errors |
+| `RemovesAnything()` | Importing would delete rules or variables |
+
+`ImportFromText` replaces everything in the sheet unless you pass `true` for `bAppend`.
+
+## Project settings
+
+Find these in **Project Settings** under **Engine**, then **UMG Style Sheets**.
+
+| Setting | Default |
+| :- | :- |
+| `bEnableStyleSheets` | `true` |
+| `GlobalStyleSheets` | Empty |
+| `DefaultTheme`, `Themes`, `Layers` | Empty |
+| `bApplyInDesigner` | `true` |
+| `bApplyToEditorUtilityWidgets` | `false` |
+| `bEnableTransitions` | `true` |
+
+KIT always includes everything listed here in your packaged game.
+
+## Console commands
+
+| Command | What it does |
+| :- | :- |
+| `UMG.Style.Theme [Name]` | Changes the theme. Use `none` to clear it |
+| `UMG.Style.Layer <Name> [0 or 1]` | Turns a layer on or off |
+| `UMG.Style.Var <Name> [Value]` | Reads or overrides a variable |
+| `UMG.Style.Refresh` | Restyles everything |
+| `UMG.Style.Dump` | Prints the rules in use |
+
+## Add properties for your own widgets
+
+Register a property to give it a readable name, error checking and state support.
+
+```cpp
+#include "StyleSheet/WidgetStylePropertyRegistry.h"
+
+FWidgetStylePropertyDesc Desc;
+Desc.Name        = TEXT("bar-color");
+Desc.WidgetClass = UMyHealthBar::StaticClass();
+Desc.Type        = EWidgetStyleValueType::Color;
+Desc.Paths       = { TEXT("FillStyle.TintColor") };
+Desc.Description = NSLOCTEXT("MyGame", "BarColor", "Fill color of the bar.");
+
+FWidgetStylePropertyRegistry::Get().Register(Desc);
+```
+
+You can now write:
+
+```css
+MyHealthBar { bar-color: #FF4040; }
+```
+
+## Find it in the source
+
+Everything is in `Engine/Source/Runtime/UMG`.
+
+| Topic | File |
+| :- | :- |
+| Value types | `Public/StyleSheet/WidgetStyleTypes.h` |
+| Style sheet asset | `Public/StyleSheet/WidgetStyleSheet.h` |
+| Themes, layers and variables | `Public/StyleSheet/WidgetStyleSubsystem.h` |
+| Blueprint helpers | `Public/StyleSheet/WidgetStyleLibrary.h` |
+| Property list | `Private/StyleSheet/WidgetStylePropertyRegistry.cpp` |
+| Tests | `Private/StyleSheet/Tests` |
+
+Run the tests with `Automation RunTests UMG.StyleSheets`.

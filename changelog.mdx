@@ -1,0 +1,45 @@
+---
+title: "Changelog"
+description: "What the kittens improved, release by release."
+icon: "history"
+rss: true
+---
+
+KIT 27 is the first public release. Until then, this page tracks what's going into it. For what's planned next, see the [roadmap](/roadmap).
+
+<Update label="KIT 27" description="In development, planned for February 2027" tags={["KIT 27"]}>
+
+Based on Unreal Engine 5.8.4, moving to 5.9 before release.
+
+## Added
+
+- **A modern editor.** Rounded panels, new icons, animated state changes and a faint tint for each kind of file. [Take the tour](/editor/overview).
+- **Search that forgives typos.** Press **Ctrl+K** to find assets, actors, commands and settings. [Learn more](/editor/search-and-bookmarks).
+- **Bookmark profiles.** Keep a set of files close by for each kind of work.
+- **Data assets that open in place,** in small windows inside the one you're using.
+- **Native Wayland support** for the Linux editor. Working on GNOME and KDE. [Learn more](/platforms#wayland).
+- **AngelScript,** including async that doesn't need delegates everywhere, and a Rider plugin. [Learn more](/features/angelscript).
+- **Shading styles** that can replace Unreal's built-in shading. The default styles are still being refined. [Learn more](/features/shading-styles).
+- **Unity shader import** for HLSL and Shader Graph exports. Not tested yet.
+- **UMG style sheets** for styling your whole game UI in one place. [Learn more](/features/style-sheets).
+
+## Changed
+
+- **Editor modes moved** into a menu at the start of the toolbar.
+- **The fork is now called KIT Engine.** It used to be FUR.
+
+## Fixed
+
+These two bugs are in Unreal Engine itself:
+
+- A crash at startup caused by a race condition in the low-level memory tracker.
+- Memory being used after it was freed in `FMetaData::CopyMetadata`.
+
+## Still to come before release
+
+- The move to Unreal Engine 5.9
+- The new [launcher](/editor/launcher)
+- [Sandboxed mods](/modding/overview) and the tools to make them
+- [Mover as the default movement system, and controller-friendly menus](/features/movement-and-controller-ui)
+
+</Update>

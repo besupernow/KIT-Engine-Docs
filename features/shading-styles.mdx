@@ -1,0 +1,91 @@
+---
+title: "Shading styles"
+description: "Replace Unreal's built-in shading with your own look, and keep dynamic lighting."
+icon: "palette"
+---
+
+Making a game that doesn't look like "an Unreal game" shouldn't mean fighting the renderer. A **shading style** controls how surfaces react to light, so you can change the look of your whole game or just one object.
+
+<Info>
+  **Testing.** The core system is built. The default styles still need refinement, and names on this page may change before KIT 27.
+</Info>
+
+## How it works
+
+In Unreal, a material picks from a fixed list of shading models. In KIT, it can pick a style that you write.
+
+| Part | What it does |
+| :- | :- |
+| **Shading style** (`UShadingStyle`) | An asset that holds the look: how it reacts to each light, how it uses bounced light, and its settings |
+| **Shading Style Output** | A material graph node that assigns a style to a material |
+| **Style volume** (`AShadingStyleVolume`) | Changes or blends styles in part of a level |
+| **Object override** | Gives one object a different style |
+| **Post effects** | Outlines and similar effects that know which style each pixel uses |
+
+A style gets the light's direction, color and shadow, plus the raw bounced light. That's what lets a toon style put hard steps in its bounced light, for example.
+
+You can control styles while the game runs, including from AngelScript.
+
+## Example styles
+
+| Style | What defines it |
+| :- | :- |
+| **Realistic** | Matches Unreal's standard shading |
+| **Anime** | A hard edge between light and shadow, colored shadows and outlines |
+| **Wild West** | Harsh noon sun, deep warm shadows, dust and grain |
+| **Painterly** | Visible brush marks where light turns to shadow |
+| **Painted Graphic** | Hatching, thick ink lines and contrasting shadow colors |
+
+Use one as it is, or copy it as a starting point.
+
+## Use a style
+
+<Steps>
+  <Step title="Turn off Substrate">
+    Styles don't work with Substrate. Open **Project Settings**, go to **Rendering** and turn **Substrate materials** off.
+  </Step>
+  <Step title="Add the output node">
+    Open your material and add a **Shading Style Output** node.
+  </Step>
+  <Step title="Pick a style">
+    Choose a style on the node. The node then shows the settings that style uses.
+  </Step>
+</Steps>
+
+## Import Unity shaders
+
+KIT can import Unity shaders written in HLSL, and Shader Graph exports. This is built but hasn't been tested on real projects yet.
+
+These won't come across cleanly:
+
+- `GrabPass` and custom render passes
+- URP Renderer Features
+- Multi-pass shaders that depend on Unity's render queue
+- Shaders that rely on URP's internal lighting code
+
+<Warning>
+  Only import shaders you have the right to use. Their original licenses still apply.
+</Warning>
+
+## Lighting
+
+Styles are designed to work with Unreal's dynamic lighting: screen space global illumination, Lumen Lite and Lumen. Baked lighting still works, but you don't need it.
+
+[KIT 27.2](/roadmap#kit-27-2) plans to add a new dynamic lighting system. It's based on Lumen, faster, and works with your styles with no extra setup.
+
+## Current limits
+
+- Substrate and MegaLights aren't supported with styles.
+- Styles haven't been built for or tested on mobile.
+- A style can't sample a different set of textures for every material on every light. This comes from how deferred rendering works.
+
+## Turn it off
+
+To remove shading styles from a project, add this to `Config/DefaultEngine.ini` and restart the editor:
+
+```ini
+[/Script/Engine.RendererSettings]
+r.ShadingStyles.Enable=0
+```
+
+Rendering then goes back to standard Unreal behavior.

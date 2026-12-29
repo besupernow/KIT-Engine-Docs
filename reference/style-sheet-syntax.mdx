@@ -1,0 +1,164 @@
+---
+title: "Style sheet syntax"
+sidebarTitle: "Syntax"
+description: "Selectors, values, formulas, transitions and includes for UMG style sheets."
+icon: "braces"
+---
+
+New to style sheets? Start with the [guide](/features/style-sheets).
+
+## A complete sheet
+
+```css
+@description "Main menu styles";
+@category "Menus";
+@priority 10;
+@import url("/Game/UI/Styles/SS_Base.SS_Base");
+
+:root {
+    /* group: Colors */
+    --accent: #3D7BFF;   /* main button color */
+    --accent-hover: lighten(var(--accent), 0.15);
+    /* group: Spacing */
+    --space: 8;
+}
+
+Button.primary {
+    background-color: var(--accent);
+    padding: var(--space) calc(var(--space) * 2);
+    transition: 120ms;
+}
+Button.primary:hover { background-color: var(--accent-hover); }
+
+@disabled TextBlock { color: red; }
+```
+
+- The lines that start with `@` are optional. A higher `@priority` wins over a lower one at the same level.
+- `@import` takes the object path of another style sheet. Imported sheets apply first.
+- `/* group: Name */` groups variables in the editor. A comment on the same line as a variable becomes its description.
+- `@disabled` keeps a rule in the sheet but turns it off.
+- End each declaration with `;`.
+- Only `/* */` comments work. `//` doesn't.
+
+## Variables
+
+Declare variables inside `:root`. Use them as `var(--name)` or `$name`. Names can contain letters, digits, `-` and `_`.
+
+KIT looks for a variable's value in this order:
+
+1. The widget and its parents
+2. Sheets attached to the widget or its parents
+3. Overrides set with `SetVariableOverride`
+4. Layers
+5. The active theme
+6. Global sheets
+
+## Selectors
+
+| Selector | Matches |
+| :- | :- |
+| `Button` | Widgets of that class and its subclasses. Leave off the `U`. For Blueprint widgets, leave off `_C` |
+| `*` | Every widget |
+| `#Title` | The widget named `Title` |
+| `.primary` | Widgets with the style class `primary` |
+| `:hover` | Widgets in that state |
+| `A B` | `B` anywhere inside `A` |
+| `A > B` | `B` directly inside `A` |
+| `A, B` | Either one |
+
+You can combine them: `Border.card:hover > TextBlock.muted`.
+
+A name is more specific than a class or state, and a class or state is more specific than a widget type.
+
+### States
+
+| State | When it applies |
+| :- | :- |
+| `hover`, `hovered` | The mouse is over the widget |
+| `pressed`, `active` | The mouse button is down |
+| `focus`, `focused` | The widget has keyboard focus |
+| `focus-within` | The widget or something inside it has focus |
+| `enabled`, `disabled` | The widget is on or off |
+| `checked`, `unchecked` | For check boxes |
+| `root` | The widget is the root of its tree |
+| `design-time` | Only in the widget designer |
+
+## Values
+
+| Kind | Examples |
+| :- | :- |
+| **Color** | `#3D7BFF`, `#3D7BFF80`, `rgb(255, 0, 0)`, `rgba(255, 0, 0, 0.5)`, `linear(1, 0, 0, 1)`, `red` |
+| **Number** | `12`, `0.5`, `12px`, `45deg`, `50%`, `120ms` |
+| **Vector** | `32 32` |
+| **Margin** | `8`, `4 8`, `1 2 3 4` |
+| **Asset** | `url("/Game/UI/T_Icon.T_Icon")` |
+| **Font** | `font(url("/Game/Fonts/F_Inter.F_Inter"), 18, "Bold")` |
+| **Keyword** | `center`, `true`, `self-hit-test-invisible` |
+
+- Units are just for reading, with two exceptions. `50%` means 0.5, and `120ms` means 0.12.
+- Margins go top, right, bottom, left. Two numbers mean vertical, then horizontal.
+- Unreal enum values are lowercase with hyphens, so `SelfHitTestInvisible` becomes `self-hit-test-invisible`.
+- Add `!important` after a value to make it win: `color: #FFF !important;`
+
+## Formulas
+
+Formulas update when the variables in them change.
+
+| Formula | Result |
+| :- | :- |
+| `calc(expr)` | Math with `+ - * /` and parentheses |
+| `mix(a, b, t)` | A blend of two values. `t` is 0.5 if you leave it out |
+| `lighten(color, amount)`, `darken(color, amount)` | A lighter or darker color |
+| `alpha(color, opacity)` | The same color with a new opacity |
+| `saturate(color, amount)`, `desaturate(color, amount)` | A stronger or duller color |
+| `contrast(background)` | Black or white, whichever reads better on the background |
+| `min(a, b)`, `max(a, b)`, `clamp(value, low, high)` | A limited value |
+
+A formula has to be one function at the top level. Write `calc(var(--a) * 2)`, not `var(--a) * 2`.
+
+## Transitions
+
+| Property | Values |
+| :- | :- |
+| `transition` | How long the change takes: `0.15` or `150ms`. `0` turns it off |
+| `transition-delay` | How long to wait first |
+| `transition-easing` | `linear`, `smooth` (default), `step`, `back-out`, `elastic-out`, `bounce-out`, or `ease`, `cubic`, `expo` or `circular` with `-in`, `-out` or `-in-out` |
+| `transition-style` | `smooth`, `restart`, `enter-only`, `leave-only`, `instant` |
+
+```css
+Button.menu         { background-color: #202024; transition: 0.18; transition-easing: ease-out; }
+Button.menu:hover   { background-color: #3D7BFF; scale: 1.05 1.05; }
+Button.menu:pressed { scale: 0.97 0.97; }
+```
+
+Put `transition` on the base rule so the change is smooth in both directions.
+
+Colors, numbers, vectors, margins and corner radius can blend. Brushes, fonts, assets and keywords switch instantly.
+
+## Include
+
+`include` adds the properties of one or more style classes. The rule's own properties win.
+
+```css
+.card    { background-color: #18181C; border-radius: 10; padding: 16; }
+.rounded { border-radius: 999; }
+
+Button.shop-item { include: card rounded; }
+```
+
+- You can only include rules written as `.name` or `.name:state`.
+- The included rule has to be on the same level: the same sheet, its imports or another global sheet.
+- Includes can go four levels deep.
+
+## Set any property
+
+A property name with an uppercase letter or a `.` is treated as the path to a real property on the widget. This works for your own widgets too.
+
+```css
+Image.icon { Brush.ImageSize: 32 32; }
+WBP_Health { BarFillColor: #FF4040; }
+```
+
+<Warning>
+  KIT doesn't check these paths, so it won't warn you about a typo.
+</Warning>

@@ -1,0 +1,126 @@
+---
+title: "Write a mod"
+description: "Make a Luau mod that adds a tougher goblin and puts it in the game."
+icon: "pencil"
+---
+
+import ModdingStatus from "/snippets/modding-status.mdx";
+
+This example adds a boss goblin to a game that has opened up its `Goblin` class. You don't need the engine for it.
+
+<ModdingStatus />
+
+<Steps>
+  <Step title="Create the mod">
+    ```bash
+    kitmod new goblin-boss
+    ```
+
+    You get a folder like this:
+
+    ```text
+    goblin-boss/
+      mod.json
+      scripts/main.luau
+      assets/
+      tests/
+    ```
+  </Step>
+  <Step title="Describe it">
+    Open `mod.json`. It names the mod and lists the permissions it needs. Players see that list before they approve it.
+
+    ```json
+    {
+      "game": "mygame",
+      "id": "yourname.goblin-boss",
+      "name": "Goblin Boss",
+      "version": "1.0.0",
+      "authors": ["Your Name"],
+      "api": "^2.0.0",
+      "entry": "scripts/main.luau",
+      "side": "both",
+      "permissions": ["World.Spawn", "Combat.Modify"],
+      "config": {
+        "BossDamageScale": {
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 2,
+          "label": "Boss damage taken"
+        }
+      }
+    }
+    ```
+
+    Anything in `config` becomes a control in the game's mod manager.
+  </Step>
+  <Step title="Make the boss">
+    Create `scripts/boss.luau`:
+
+    ```lua
+    --!strict
+    local BossGoblin = Mod.Class("BossGoblin", Game.Goblin, {
+        Rage = Prop.Float(0, { Min = 0, Max = 100, Replicated = true }),
+    })
+
+    function BossGoblin.OnDamaged(self: BossGoblin, amount: number, source: Actor?): number
+        self.Rage = math.min(self.Rage + amount, 100)
+        return BossGoblin.Super.OnDamaged(self, amount * Mod.Config.BossDamageScale, source)
+    end
+
+    return BossGoblin
+    ```
+  </Step>
+  <Step title="Put it in the game">
+    In `scripts/main.luau`, swap every goblin for your boss:
+
+    ```lua
+    --!strict
+    local BossGoblin = require("./boss")
+
+    Mod.ReplaceClass(Game.Goblin, BossGoblin)
+    ```
+  </Step>
+  <Step title="Try it">
+    ```bash
+    kitmod run
+    ```
+
+    The game opens in Mod Dev Mode with your mod loaded. Save a script and the change appears in the running game.
+  </Step>
+  <Step title="Pack and share it">
+    ```bash
+    kitmod keygen
+    kitmod pack
+    ```
+
+    `kitmod keygen` makes your signing key. You only do that once. Back the key up, because it's how players know an update came from you.
+
+    `kitmod pack` makes one `.kitmod` file. Upload it anywhere.
+  </Step>
+</Steps>
+
+## Change a game function
+
+A hook runs your code around a function the game has opened up.
+
+| Hook | Use it to |
+| :- | :- |
+| `Before` | Read or change what goes in |
+| `After` | React to the result |
+| `Replace` | Take over, and call the original if you want to |
+
+```lua
+Hooks.Goblin.OnDamaged:Replace(function(original, self, amount, source)
+    if self.Health < 20 then
+        amount *= 0.5
+    end
+    return original(self, amount, source)
+end)
+```
+
+If your hook breaks, the game runs its own version of the function instead.
+
+## Use Blueprint instead
+
+You can write the same mod in Blueprint with the [Mod Editor](/modding/tools#mod-editor). Your graphs are turned into Luau when you pack the mod, so they follow the same rules. One mod can use both.
